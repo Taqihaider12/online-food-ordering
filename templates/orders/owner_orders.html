@@ -1,0 +1,25 @@
+{% extends 'base.html' %}
+{% block content %}
+  <h2>Owner Orders</h2>
+  <form method="get" class="filter-form">
+    <select name="status">
+      <option value="">All</option>
+      <option value="pending" {% if status == 'pending' %}selected{% endif %}>Pending</option>
+      <option value="placed" {% if status == 'placed' %}selected{% endif %}>Placed</option>
+      <option value="delivered" {% if status == 'delivered' %}selected{% endif %}>Delivered</option>
+    </select>
+    <button type="submit">Filter</button>
+  </form>
+  <ul class="card-list">
+    {% for order in orders %}
+      <li class="card">
+        <strong>Order #{{ order.id }}</strong>
+        <p>Status: {{ order.status }}</p>
+        <p>Customer: {{ order.customer.username }}</p>
+        <a href="/orders/{{ order.id }}/">View</a>
+      </li>
+    {% empty %}
+      <li>No orders found.</li>
+    {% endfor %}
+  </ul>
+{% endblock %}

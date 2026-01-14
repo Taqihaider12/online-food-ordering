@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+{% block content %}
+  <h2>Owner Dashboard</h2>
+  <a class="button" href="/catalog/owner/restaurant/new/">Add Restaurant</a>
+  <ul class="card-list">
+    {% for restaurant in restaurants %}
+      <li class="card">
+        <h3>{{ restaurant.name }}</h3>
+        <a href="/catalog/owner/restaurant/{{ restaurant.id }}/dish/new/">Add Dish</a>
+        <a href="/catalog/owner/restaurant/{{ restaurant.id }}/menu/upload/">Upload Menu Image</a>
+      </li>
+    {% empty %}
+      <li>No restaurants yet.</li>
+    {% endfor %}
+  </ul>
+{% endblock %}

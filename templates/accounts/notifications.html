@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+{% block content %}
+  <h2>Notifications</h2>
+  <ul class="card-list">
+    {% for notice in notices %}
+      <li class="card">
+        <p>{{ notice.message }}</p>
+        <small>{{ notice.created_at }}</small>
+      </li>
+    {% empty %}
+      <li>No notifications yet.</li>
+    {% endfor %}
+  </ul>
+{% endblock %}

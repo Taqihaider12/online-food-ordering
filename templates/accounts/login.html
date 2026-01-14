@@ -1,0 +1,19 @@
+{% extends 'base.html' %}
+{% block content %}
+  <h2>Login</h2>
+  {% if error %}<p class="error">{{ error }}</p>{% endif %}
+  <form method="post">
+    {% csrf_token %}
+    <label>Username</label>
+    <input type="text" name="username" />
+    <label>Password</label>
+    <input type="password" name="password" />
+    <button type="submit">Login</button>
+  </form>
+  <p>
+    New user?
+    <a href="/accounts/register/customer/">Register as Customer</a>
+    or
+    <a href="/accounts/register/owner/">Register as Owner</a>
+  </p>
+{% endblock %}

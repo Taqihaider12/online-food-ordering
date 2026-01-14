@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Online Food Ordering System</title>
+  <link rel="stylesheet" href="/static/css/style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <h1><a href="/">Food Ordering System</a></h1>
+      <nav>
+        <a href="/catalog/">Restaurants</a>
+        <a href="/library/books/">Books</a>
+        <a href="/library/videos/">Videos</a>
+        {% if user.is_authenticated %}
+          <a href="/orders/my/">My Orders</a>
+          <a href="/accounts/notifications/">Notifications</a>
+          {% if user.is_owner or user.is_admin %}
+            <a href="/catalog/owner/">Owner</a>
+            <a href="/orders/owner/">Owner Orders</a>
+          {% endif %}
+          {% if user.is_admin %}
+            <a href="/orders/admin/report/">Report</a>
+          {% endif %}
+          <a href="/accounts/logout/">Logout</a>
+        {% else %}
+          <a href="/accounts/login/">Login</a>
+        {% endif %}
+      </nav>
+    </div>
+  </header>
+  <main class="container">
+    {% block content %}{% endblock %}
+  </main>
+</body>
+</html>

@@ -1,0 +1,23 @@
+{% extends 'base.html' %}
+{% block content %}
+  <h2>Order #{{ order.id }}</h2>
+  <ul class="card-list">
+    {% for item in order.items.all %}
+      <li class="card">
+        <strong>{{ item.dish.name }}</strong>
+        <p>Quantity: {{ item.quantity }}</p>
+        <p>Subtotal: {{ item.total_price }}</p>
+      </li>
+    {% endfor %}
+  </ul>
+  <p>Total: {{ order.total_amount }}</p>
+  <h4>Apply Promotion</h4>
+  <form method="post" action="/orders/{{ order.id }}/apply-promo/">
+    {% csrf_token %}
+    <input type="text" name="code" placeholder="Promo code" />
+    <button type="submit">Apply</button>
+  </form>
+  {% if order.status == 'pending' %}
+    <a class="button" href="/orders/{{ order.id }}/place/">Place Order</a>
+  {% endif %}
+{% endblock %}

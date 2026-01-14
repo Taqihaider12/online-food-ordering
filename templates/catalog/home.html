@@ -1,0 +1,18 @@
+{% extends 'base.html' %}
+{% block content %}
+  <h2>Welcome</h2>
+  <p>Discover restaurants and order your favorite dishes online.</p>
+  <a class="button" href="/catalog/">Explore Restaurants</a>
+  <h3>Featured Restaurants</h3>
+  <ul class="card-list">
+    {% for restaurant in restaurants %}
+      <li class="card">
+        <h4>{{ restaurant.name }}</h4>
+        <p>{{ restaurant.city }} - {{ restaurant.address }}</p>
+        <a href="/catalog/restaurant/{{ restaurant.id }}/">View Menu</a>
+      </li>
+    {% empty %}
+      <li>No restaurants yet.</li>
+    {% endfor %}
+  </ul>
+{% endblock %}

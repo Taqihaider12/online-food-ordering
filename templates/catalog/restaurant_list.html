@@ -1,0 +1,25 @@
+{% extends 'base.html' %}
+{% block content %}
+  <h2>Restaurant List</h2>
+  <form method="get" class="filter-form">
+    <input type="text" name="q" placeholder="Search restaurants" value="{{ q }}" />
+    <select name="food_type">
+      <option value="">Any Food Type</option>
+      {% for ft in food_types %}
+        <option value="{{ ft.id }}" {% if food_type_id == ft.id|stringformat:'s' %}selected{% endif %}>{{ ft.name }}</option>
+      {% endfor %}
+    </select>
+    <button type="submit">Filter</button>
+  </form>
+  <ul class="card-list">
+    {% for restaurant in restaurants %}
+      <li class="card">
+        <h3>{{ restaurant.name }}</h3>
+        <p>{{ restaurant.city }} - {{ restaurant.address }}</p>
+        <a href="/catalog/restaurant/{{ restaurant.id }}/">View Menu</a>
+      </li>
+    {% empty %}
+      <li>No restaurants found.</li>
+    {% endfor %}
+  </ul>
+{% endblock %}

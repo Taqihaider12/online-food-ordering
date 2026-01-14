@@ -1,0 +1,34 @@
+{% extends 'base.html' %}
+{% block content %}
+  <h2>Admin Report</h2>
+  <div class="card">
+    <p>Total Orders Delivered: {{ totals.total_delivered }}</p>
+    <p>Gross Revenue: {{ totals.gross_revenue }}</p>
+    <p>Pending: {{ by_status.pending }}</p>
+    <p>Placed: {{ by_status.placed }}</p>
+    <p>Delivered: {{ by_status.delivered }}</p>
+  </div>
+  <h3>Top Restaurants</h3>
+  <ul class="card-list">
+    {% for restaurant in top_restaurants %}
+      <li class="card">
+        <strong>{{ restaurant.name }}</strong>
+        <p>Orders: {{ restaurant.order_count }}</p>
+        <p>Revenue: {{ restaurant.revenue }}</p>
+      </li>
+    {% empty %}
+      <li>No data yet.</li>
+    {% endfor %}
+  </ul>
+  <h3>Popular Dishes</h3>
+  <ul class="card-list">
+    {% for dish in popular_dishes %}
+      <li class="card">
+        <strong>{{ dish.name }}</strong>
+        <p>Sold: {{ dish.total_sold }}</p>
+      </li>
+    {% empty %}
+      <li>No data yet.</li>
+    {% endfor %}
+  </ul>
+{% endblock %}

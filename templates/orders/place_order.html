@@ -1,0 +1,10 @@
+{% extends 'base.html' %}
+{% block content %}
+  <h2>Place Order #{{ order.id }}</h2>
+  <form method="post">
+    {% csrf_token %}
+    <label>Delivery Address</label>
+    <input type="text" name="delivery_address" value="{{ order.delivery_address }}" />
+    <button type="submit">Confirm</button>
+  </form>
+{% endblock %}

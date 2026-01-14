@@ -1,0 +1,44 @@
+{% extends 'base.html' %}
+{% block content %}
+  <h2>{{ restaurant.name }}</h2>
+  <p>{{ restaurant.description }}</p>
+  <p>{{ restaurant.address }} | {{ restaurant.phone }}</p>
+  <p>Average Rating: {{ avg_rating|default:'N/A' }}</p>
+
+  <h3>Dishes</h3>
+  <ul class="card-list">
+    {% for dish in dishes %}
+      <li class="card">
+        <h4>{{ dish.name }}</h4>
+        <p>{{ dish.description }}</p>
+        <p>Price: {{ dish.price }}</p>
+        <a class="button" href="/orders/add/{{ dish.id }}/">Add to Order</a>
+      </li>
+    {% empty %}
+      <li>No dishes available.</li>
+    {% endfor %}
+  </ul>
+
+  <h3>Reviews</h3>
+  <ul class="card-list">
+    {% for review in reviews %}
+      <li class="card">
+        <strong>{{ review.rating }}/5</strong>
+        <p>{{ review.comment }}</p>
+      </li>
+    {% empty %}
+      <li>No reviews yet.</li>
+    {% endfor %}
+  </ul>
+
+  {% if user.is_authenticated %}
+    <h4>Submit a Review</h4>
+    <form method="post" action="/catalog/restaurant/{{ restaurant.id }}/review/">
+      {% csrf_token %}
+      {{ review_form.as_p }}
+      <button type="submit">Submit Review</button>
+    </form>
+  {% else %}
+    <p><a href="/accounts/login/">Login</a> to leave a review.</p>
+  {% endif %}
+{% endblock %}

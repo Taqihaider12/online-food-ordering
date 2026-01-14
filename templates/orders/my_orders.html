@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+{% block content %}
+  <h2>My Orders</h2>
+  <ul class="card-list">
+    {% for order in orders %}
+      <li class="card">
+        <strong>Order #{{ order.id }}</strong>
+        <p>Status: {{ order.status }}</p>
+        <p>Restaurant: {{ order.restaurant.name }}</p>
+        <a href="/orders/{{ order.id }}/">View</a>
+      </li>
+    {% empty %}
+      <li>No orders yet.</li>
+    {% endfor %}
+  </ul>
+{% endblock %}
